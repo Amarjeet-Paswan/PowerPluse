@@ -118,7 +118,6 @@ const startServer = async () => {
         server.on('error', (error) => {
             console.error('Server error:', error.message);
         });
-
     } catch (error) {
         console.error('Application startup failed:', error.message);
         process.exit(1);

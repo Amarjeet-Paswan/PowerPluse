@@ -1,3 +1,4 @@
+
 const User = require('../models/User');
 const bcrypt = require('bcryptjs');
 
@@ -103,16 +104,17 @@ exports.postChangePassword = async (req, res) => {
         }
 
         if (Buffer.byteLength(newPassword, 'utf8') > 72) {
-            return res.status(400).send(
-                'New password is too long!'
-            );
+            return res.status(400).send('New password is too long!');
         }
 
         if (newPassword !== confirmPassword) {
             return res.status(400).send('Passwords do not match!');
         }
 
-        const user = await User.findById(req.session.user.id);
+        // Explicitly retrieve password despite select: false
+        const user = await User.findById(
+            req.session.user.id
+        ).select('+password');
 
         if (!user) {
             return res.status(404).send('User not found!');

@@ -101,8 +101,8 @@ exports.postLogin = async (req, res) => {
 
         // Find user
         const user = await User.findOne({
-            email: normalizedEmail
-        });
+          email: normalizedEmail
+        }).select('+password');
 
         if (!user) {
             return res.status(401).send('Invalid email or password!');
