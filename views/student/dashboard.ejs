@@ -1,0 +1,104 @@
+
+<%- include('../partials/header') %>
+
+<div class="page-container">
+
+    <!-- Welcome Section -->
+    <section class="student-welcome">
+        <span class="welcome-tag">STUDENT PORTAL</span>
+
+        <h1>Welcome to PowerPulse!</h1>
+
+        <p>
+            Hello, <strong><%= user.name %></strong>!
+            Manage electrical complaints and monitor campus energy.
+        </p>
+    </section>
+
+    <!-- Dashboard Heading -->
+    <div class="page-heading">
+        <h1>Student Dashboard</h1>
+        <p>Your campus electrical management overview.</p>
+    </div>
+
+    <!-- Dashboard Cards -->
+    <div class="student-actions">
+
+        <!-- Report Fault -->
+        <div class="student-action-card">
+            <div class="student-card-icon">⚡</div>
+
+            <h3>Electrical Complaint Management</h3>
+
+            <p>
+                Report electrical problems in your hostel
+                or campus and get them resolved.
+            </p>
+
+            <a href="/student/report-fault" class="btn">
+                Report a Fault →
+            </a>
+        </div>
+
+        <!-- My Complaints -->
+        <div class="student-action-card">
+            <div class="student-card-icon">📋</div>
+
+            <h3>My Complaints</h3>
+
+            <p>
+                Track the status of your submitted complaints
+                and view technician repair updates.
+            </p>
+
+            <a href="/student/my-complaints" class="btn">
+                View Complaints →
+            </a>
+        </div>
+
+        <!-- Energy Monitoring -->
+        <div class="student-action-card">
+            <div class="student-card-icon">📊</div>
+
+            <h3>Energy Monitoring</h3>
+
+            <p>
+                Stay informed about campus energy
+                consumption and electricity usage.
+            </p>
+
+            <span class="coming-soon">Coming Soon</span>
+        </div>
+
+    </div>
+
+    <!-- Information Section -->
+    <section class="student-info">
+        <h2>How PowerPulse Works</h2>
+
+        <div class="student-info-grid">
+
+            <div>
+                <span>01</span>
+                <h3>Report</h3>
+                <p>Submit an electrical complaint with its location and details.</p>
+            </div>
+
+            <div>
+                <span>02</span>
+                <h3>Resolve</h3>
+                <p>A technician accepts the complaint and works on the issue.</p>
+            </div>
+
+            <div>
+                <span>03</span>
+                <h3>Track</h3>
+                <p>Follow your complaint until the issue is resolved.</p>
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+<%- include('../partials/footer') %>

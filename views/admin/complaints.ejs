@@ -1,0 +1,137 @@
+
+<%- include('../partials/header') %>
+
+<div class="page-container">
+
+    <section class="admin-welcome">
+        <span class="admin-tag">ADMINISTRATION PANEL</span>
+        <h1>Electrical Complaints</h1>
+        <p>Welcome, <strong><%= user.name %></strong>! Manage campus electrical complaints.</p>
+    </section>
+
+    <div class="page-heading">
+        <h1>All Complaints</h1>
+        <p>Review complaints, assign technicians and monitor repair progress.</p>
+    </div>
+
+    <% if (complaints.length === 0) { %>
+
+        <div class="admin-empty">
+            <div>📋</div>
+            <h2>No Complaints Found</h2>
+            <p>There are currently no electrical complaints.</p>
+        </div>
+
+    <% } else { %>
+
+        <div class="admin-complaint-list">
+
+            <% complaints.forEach(complaint => { %>
+
+                <div class="admin-complaint-card">
+
+                    <div class="admin-complaint-header">
+
+                        <div>
+                            <span class="admin-card-label">COMPLAINT</span>
+                            <h2><%= complaint.title %></h2>
+                            <p class="admin-date">
+                                Reported on:
+                                <%= complaint.createdAt.toLocaleDateString() %>
+                            </p>
+                        </div>
+
+                        <span class="status status-<%= complaint.status === 'In Progress' ? 'progress' : complaint.status.toLowerCase() %>">
+                            <%= complaint.status %>
+                        </span>
+
+                    </div>
+
+                    <div class="admin-complaint-details">
+
+                        <div>
+                            <span>Category</span>
+                            <strong><%= complaint.category %></strong>
+                        </div>
+
+                        <div>
+                            <span>Building</span>
+                            <strong><%= complaint.building %></strong>
+                        </div>
+
+                        <div>
+                            <span>Room</span>
+                            <strong><%= complaint.room %></strong>
+                        </div>
+
+                        <div>
+                            <span>Priority</span>
+                            <strong><%= complaint.priority %></strong>
+                        </div>
+
+                        <div>
+                            <span>Reported By</span>
+                            <strong><%= complaint.reportedBy ? complaint.reportedBy.name : 'Unknown' %></strong>
+                        </div>
+
+                        <div>
+                            <span>Assigned Technician</span>
+                            <strong><%= complaint.assignedTo ? complaint.assignedTo.name : 'Not Assigned' %></strong>
+                        </div>
+
+                    </div>
+
+                    <div class="admin-description">
+                        <h3>Problem Description</h3>
+                        <p><%= complaint.description %></p>
+                    </div>
+
+                    <% if (complaint.status === 'Pending' && !complaint.assignedTo) { %>
+
+                        <div class="admin-assignment">
+                            <h3>Assign Technician</h3>
+
+                            <form
+                                action="/admin/assign-complaint/<%= complaint._id %>"
+                                method="POST"
+                                class="admin-action-form"
+                            >
+
+                                <select name="technicianId" required>
+                                    <option value="">Choose Technician</option>
+
+                                    <% technicians.forEach(technician => { %>
+                                        <option value="<%= technician._id %>">
+                                            <%= technician.name %> - <%= technician.email %>
+                                        </option>
+                                    <% }); %>
+
+                                </select>
+
+                                <button type="submit">Assign Complaint</button>
+
+                            </form>
+                        </div>
+
+                    <% } %>
+
+                    <div class="admin-repair-notes">
+                        <h3>Technician Repair Notes</h3>
+                        <p><%= complaint.repairNotes || 'No repair notes yet.' %></p>
+                    </div>
+
+                </div>
+
+            <% }); %>
+
+        </div>
+
+    <% } %>
+
+    <div class="admin-back-link">
+        <a href="/admin/dashboard">← Back to Admin Dashboard</a>
+    </div>
+
+</div>
+
+<%- include('../partials/footer') %>

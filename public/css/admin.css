@@ -1,0 +1,615 @@
+
+.admin-welcome {
+    padding: 28px;
+    margin-bottom: 25px;
+    background: linear-gradient(120deg, #312e81, #4f46e5);
+    color: white;
+    border-radius: 14px;
+}
+
+.admin-welcome h1 {
+    font-size: 28px;
+    margin-bottom: 7px;
+}
+
+.admin-welcome p {
+    color: #e0e7ff;
+}
+
+.admin-section {
+    margin-top: 35px;
+}
+
+.admin-section h2 {
+    margin-bottom: 18px;
+    font-size: 22px;
+    color: #0f172a;
+}
+
+.energy-summary {
+    padding: 25px;
+    margin: 20px 0;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+}
+
+.energy-summary h3 {
+    color: #475569;
+    font-size: 15px;
+}
+
+.energy-summary h1 {
+    color: #1d4ed8;
+    font-size: 32px;
+    margin-top: 8px;
+}
+
+.chart-container {
+    padding: 25px;
+    margin: 20px 0;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    min-height: 300px;
+}
+
+.chart-container canvas {
+    max-width: 100%;
+}
+
+/* Admin action forms */
+
+.admin-action-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-action-form select {
+    min-width: 150px;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+}
+
+.admin-action-form button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    font-weight: 600;
+}
+
+.admin-action-form button:hover {
+    background: #1d4ed8;
+}
+
+.energy-form {
+    max-width: 650px;
+}
+
+@media (max-width: 650px) {
+    .admin-welcome h1 {
+        font-size: 23px;
+    }
+
+    .energy-summary h1 {
+        font-size: 26px;
+    }
+
+    .admin-action-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+}
+
+/* Admin Welcome Section */
+
+.admin-tag {
+    display: inline-block;
+    padding: 6px 12px;
+    margin-bottom: 12px;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.admin-welcome {
+    padding: 35px;
+    margin-bottom: 35px;
+    background: linear-gradient(120deg, #312e81, #4f46e5);
+    color: white;
+    border-radius: 14px;
+}
+
+.admin-welcome h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.admin-welcome p {
+    color: #e0e7ff;
+}
+
+/* Admin Complaints */
+
+.admin-complaint-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.admin-complaint-card {
+    padding: 26px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+}
+
+.admin-complaint-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-complaint-header h2 {
+    color: #0f172a;
+    font-size: 21px;
+}
+
+.admin-card-label {
+    display: block;
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.admin-date {
+    margin-top: 5px;
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.admin-complaint-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 22px 0;
+}
+
+.admin-complaint-details div,
+.energy-reading-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.admin-complaint-details span,
+.energy-reading-details span {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.admin-complaint-details strong,
+.energy-reading-details strong {
+    color: #334155;
+    font-size: 14px;
+}
+
+.admin-description {
+    padding: 17px;
+    background: #f8fafc;
+    border-radius: 9px;
+}
+
+.admin-description h3,
+.admin-repair-notes h3,
+.admin-assignment h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+    color: #334155;
+}
+
+.admin-description p,
+.admin-repair-notes p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.admin-assignment {
+    margin-top: 20px;
+    padding: 20px;
+    background: #eff6ff;
+    border-radius: 9px;
+}
+
+.admin-action-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-action-form select {
+    flex: 1;
+    min-width: 0;
+    padding: 11px;
+    background: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+}
+
+.admin-action-form button {
+    padding: 11px 17px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    font-weight: 600;
+}
+
+.admin-action-form button:hover {
+    background: #1d4ed8;
+}
+
+.admin-repair-notes {
+    margin-top: 20px;
+    padding: 17px;
+    background: #ecfdf5;
+    border-left: 4px solid #16a34a;
+    border-radius: 8px;
+}
+
+/* Empty State */
+
+.admin-empty {
+    padding: 55px 20px;
+    text-align: center;
+    background: white;
+    border: 1px dashed #cbd5e1;
+    border-radius: 13px;
+}
+
+.admin-empty div {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.admin-empty h2 {
+    color: #0f172a;
+    margin-bottom: 7px;
+}
+
+.admin-empty p {
+    color: #64748b;
+}
+
+/* Energy Reading Form */
+
+.admin-energy-form {
+    margin-bottom: 35px;
+}
+
+.admin-energy-form h2 {
+    color: #0f172a;
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+
+.section-description {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.energy-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 20px;
+}
+
+.admin-section {
+    margin-top: 40px;
+}
+
+.admin-section .page-heading h2 {
+    font-size: 24px;
+}
+
+.admin-energy-chart {
+    height: 380px;
+    padding: 25px;
+}
+
+/* Energy Reading History */
+
+.energy-reading-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.energy-reading-card {
+    padding: 23px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+}
+
+.energy-reading-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 18px;
+}
+
+.energy-reading-header h3 {
+    color: #0f172a;
+    font-size: 20px;
+}
+
+.energy-meter-icon {
+    display: grid;
+    place-items: center;
+    width: 45px;
+    height: 45px;
+    background: #dbeafe;
+    border-radius: 10px;
+    font-size: 23px;
+}
+
+.energy-reading-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.energy-reading-details .energy-units {
+    color: #15803d;
+    font-size: 17px;
+}
+
+.admin-back-link {
+    margin-top: 35px;
+}
+
+.admin-back-link a {
+    color: #2563eb;
+    font-weight: 600;
+}
+
+.admin-back-link a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive Admin Pages */
+
+@media (max-width: 800px) {
+    .admin-complaint-details {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .energy-reading-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-welcome {
+        padding: 25px;
+    }
+
+    .admin-welcome h1 {
+        font-size: 25px;
+    }
+
+    .admin-complaint-card {
+        padding: 18px;
+    }
+
+    .admin-complaint-header {
+        flex-direction: column;
+    }
+
+    .admin-action-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .energy-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-energy-chart {
+        height: 300px;
+        padding: 12px;
+    }
+
+    .energy-reading-card {
+        padding: 18px;
+    }
+}
+
+
+/* Admin Dashboard */
+
+.admin-section {
+    margin-top: 42px;
+}
+
+.admin-stat-card {
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.admin-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(15, 23, 42, 0.08);
+}
+
+.admin-stat-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 16px;
+    background: #eef2ff;
+    border-radius: 10px;
+    font-size: 22px;
+}
+
+.admin-stat-card h2 {
+    color: #312e81;
+    font-size: 29px;
+}
+
+.admin-stat-card p {
+    margin-top: 5px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.complaint-stat-card h2 {
+    font-size: 30px;
+    margin-top: 12px;
+    color: #0f172a;
+}
+
+.complaint-stat-card span {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.pending-stat {
+    border-top: 4px solid #f59e0b;
+}
+
+.assigned-stat {
+    border-top: 4px solid #3b82f6;
+}
+
+.progress-stat {
+    border-top: 4px solid #8b5cf6;
+}
+
+.resolved-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-left: 4px solid #16a34a;
+}
+
+.resolved-summary h3 {
+    color: #166534;
+}
+
+.resolved-summary p {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.resolved-summary h2 {
+    color: #16a34a;
+    font-size: 30px;
+}
+
+.admin-dashboard-action {
+    margin-top: 20px;
+}
+
+/* Dashboard Energy Summary */
+
+.dashboard-energy-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 30px;
+}
+
+.dashboard-energy-summary h1 {
+    white-space: nowrap;
+}
+
+.dashboard-energy-summary h1 span {
+    font-size: 16px;
+}
+
+/* Dashboard Charts */
+
+.admin-chart-section {
+    margin-top: 25px;
+    padding: 25px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.chart-heading {
+    margin-bottom: 20px;
+}
+
+.chart-heading h3 {
+    font-size: 18px;
+    color: #0f172a;
+}
+
+.chart-heading p {
+    font-size: 13px;
+    color: #94a3b8;
+    margin-top: 5px;
+}
+
+.admin-dashboard-chart {
+    position: relative;
+    width: 100%;
+    height: 350px;
+}
+
+@media (max-width: 800px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-energy-summary {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 500px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .resolved-summary {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .admin-chart-section {
+        padding: 15px;
+    }
+
+    .admin-dashboard-chart {
+        height: 280px;
+    }
+}

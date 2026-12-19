@@ -1,0 +1,100 @@
+
+<%- include('partials/header') %>
+
+<div class="page-container profile-page">
+
+    <section class="profile-welcome">
+        <span class="profile-tag">ACCOUNT SETTINGS</span>
+        <h1>My Profile</h1>
+        <p>Manage your personal information and account details.</p>
+    </section>
+
+    <div class="profile-layout">
+
+        <!-- Profile Information -->
+        <div class="profile-card">
+
+            <div class="profile-card-heading">
+                <div class="profile-avatar">👤</div>
+                <div>
+                    <h2>Profile Information</h2>
+                    <p>Your account details</p>
+                </div>
+            </div>
+
+            <div class="profile-details">
+
+                <div class="profile-detail-item">
+                    <span>Full Name</span>
+                    <strong><%= user.name %></strong>
+                </div>
+
+                <div class="profile-detail-item">
+                    <span>Email Address</span>
+                    <strong><%= user.email %></strong>
+                </div>
+
+                <div class="profile-detail-item">
+                    <span>Account Role</span>
+                    <strong class="profile-role"><%= user.role %></strong>
+                </div>
+
+                <div class="profile-detail-item">
+                    <span>Building</span>
+                    <strong><%= user.building || 'Not specified' %></strong>
+                </div>
+
+            </div>
+
+            <a href="/change-password" class="profile-security-link">
+                🔒 Change Password →
+            </a>
+
+        </div>
+
+        <!-- Edit Profile -->
+        <div class="profile-card">
+
+            <div class="profile-card-heading">
+                <div class="profile-edit-icon">✏️</div>
+                <div>
+                    <h2>Edit Profile</h2>
+                    <p>Update your personal information</p>
+                </div>
+            </div>
+
+            <form action="/profile" method="POST" class="profile-form">
+
+                <div class="form-group">
+                    <label>Name</label>
+                    <input
+                        type="text"
+                        name="name"
+                        value="<%= user.name %>"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Building</label>
+                    <input
+                        type="text"
+                        name="building"
+                        value="<%= user.building || '' %>"
+                        placeholder="Enter your building"
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Update Profile
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<%- include('partials/footer') %>

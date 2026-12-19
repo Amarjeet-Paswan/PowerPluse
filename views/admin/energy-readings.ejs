@@ -1,0 +1,241 @@
+
+<%- include('../partials/header') %>
+
+<div class="page-container">
+
+    <section class="admin-welcome">
+        <span class="admin-tag">ADMINISTRATION PANEL</span>
+        <h1>Energy Monitoring</h1>
+        <p>Welcome, <strong><%= user.name %></strong>! Monitor campus electricity consumption.</p>
+    </section>
+
+    <div class="page-heading">
+        <h1>Energy Management</h1>
+        <p>Record meter readings and analyze energy consumption.</p>
+    </div>
+
+    <!-- Add Meter Reading -->
+
+    <section class="admin-energy-form content-card">
+
+        <h2>＋ Add New Meter Reading</h2>
+        <p class="section-description">Enter the latest electricity meter details.</p>
+
+        <form action="/admin/energy-readings" method="POST">
+
+            <div class="energy-form-grid">
+
+                <div class="form-group">
+                    <label>Building</label>
+                    <input
+                        type="text"
+                        name="building"
+                        placeholder="Example: Hostel A"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Meter Number</label>
+                    <input
+                        type="text"
+                        name="meterNumber"
+                        placeholder="Example: MTR-001"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Previous Reading (kWh)</label>
+                    <input
+                        type="number"
+                        name="previousReading"
+                        min="0"
+                        step="any"
+                        placeholder="Example: 1200"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Current Reading (kWh)</label>
+                    <input
+                        type="number"
+                        name="currentReading"
+                        min="0"
+                        step="any"
+                        placeholder="Example: 1450"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn">
+                Save Meter Reading →
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- Energy Chart -->
+
+    <section class="admin-section">
+
+        <div class="page-heading">
+            <h2>Energy Consumption Analytics</h2>
+            <p>Visual representation of recorded energy usage.</p>
+        </div>
+
+        <div class="chart-container admin-energy-chart">
+            <canvas id="energyChart"></canvas>
+        </div>
+
+    </section>
+
+    <!-- Reading History -->
+
+    <section class="admin-section">
+
+        <div class="page-heading">
+            <h2>Energy Reading History</h2>
+            <p>Review previously recorded meter readings.</p>
+        </div>
+
+        <% if (readings.length === 0) { %>
+
+            <div class="admin-empty">
+                <div>⚡</div>
+                <h2>No Energy Readings</h2>
+                <p>No meter readings have been recorded yet.</p>
+            </div>
+
+        <% } else { %>
+
+            <div class="energy-reading-list">
+
+                <% readings.forEach(reading => { %>
+
+                    <div class="energy-reading-card">
+
+                        <div class="energy-reading-header">
+                            <div>
+                                <span class="admin-card-label">BUILDING</span>
+                                <h3><%= reading.building %></h3>
+                            </div>
+
+                            <span class="energy-meter-icon">⚡</span>
+                        </div>
+
+                        <div class="energy-reading-details">
+
+                            <div>
+                                <span>Meter Number</span>
+                                <strong><%= reading.meterNumber %></strong>
+                            </div>
+
+                            <div>
+                                <span>Previous Reading</span>
+                                <strong><%= reading.previousReading %> kWh</strong>
+                            </div>
+
+                            <div>
+                                <span>Current Reading</span>
+                                <strong><%= reading.currentReading %> kWh</strong>
+                            </div>
+
+                            <div>
+                                <span>Units Consumed</span>
+                                <strong class="energy-units">
+                                    <%= reading.unitsConsumed %> kWh
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>Recorded By</span>
+                                <strong><%= reading.recordedBy ? reading.recordedBy.name : 'Unknown' %></strong>
+                            </div>
+
+                            <div>
+                                <span>Recorded Date</span>
+                                <strong><%= reading.createdAt.toLocaleDateString() %></strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                <% }); %>
+
+            </div>
+
+        <% } %>
+
+    </section>
+
+    <div class="admin-back-link">
+        <a href="/admin/dashboard">← Back to Admin Dashboard</a>
+    </div>
+
+</div>
+
+<!-- Chart.js -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const chartData = <%- JSON.stringify(chartData).replace(/</g, '\\u003c') %>;
+
+    const labels = chartData.map(item =>
+        item.building + ' (' + item.date + ')'
+    );
+
+    const units = chartData.map(item => item.units);
+
+    new Chart(document.getElementById('energyChart'), {
+        type: 'bar',
+
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Energy Consumption (kWh)',
+                data: units,
+                backgroundColor: '#3b82f6',
+                borderRadius: 7,
+                maxBarThickness: 55
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'top'
+                }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Units (kWh)'
+                    }
+                },
+
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Building and Reading Date'
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+<%- include('../partials/footer') %>

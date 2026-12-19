@@ -1,0 +1,122 @@
+
+<%- include('../partials/header') %>
+
+<div class="page-container">
+
+    <div class="student-welcome">
+        <span class="welcome-tag">STUDENT PORTAL</span>
+        <h1>My Complaints</h1>
+        <p>Track your reported electrical issues and their progress.</p>
+    </div>
+
+    <div class="page-heading">
+        <h1>Complaint History</h1>
+        <p>Here you can view your submitted complaints and repair updates.</p>
+    </div>
+
+    <% if (complaints.length === 0) { %>
+
+        <div class="empty-complaints">
+            <div class="empty-icon">📋</div>
+            <h2>No Complaints Yet</h2>
+            <p>You haven't reported any electrical problems.</p>
+
+            <a href="/student/report-fault" class="btn">
+                Report Your First Fault
+            </a>
+        </div>
+
+    <% } else { %>
+
+        <div class="complaint-list">
+
+            <% complaints.forEach(complaint => { %>
+
+                <div class="complaint-card">
+
+                    <div class="complaint-card-header">
+                        <div>
+                            <h2><%= complaint.title %></h2>
+                            <p class="complaint-date">
+                                Reported:
+                                <%= complaint.createdAt.toLocaleDateString() %>
+                            </p>
+                        </div>
+
+                        <span class="status status-<%= complaint.status === 'In Progress' ? 'progress' : complaint.status.toLowerCase() %>">
+                            <%= complaint.status %>
+                        </span>
+                    </div>
+
+                    <div class="complaint-details-grid">
+
+                        <div>
+                            <span>Category</span>
+                            <strong><%= complaint.category %></strong>
+                        </div>
+
+                        <div>
+                            <span>Building</span>
+                            <strong><%= complaint.building %></strong>
+                        </div>
+
+                        <div>
+                            <span>Room</span>
+                            <strong><%= complaint.room %></strong>
+                        </div>
+
+                        <div>
+                            <span>Priority</span>
+                            <strong><%= complaint.priority %></strong>
+                        </div>
+
+                    </div>
+
+                    <div class="complaint-description">
+                        <h3>Description</h3>
+                        <p><%= complaint.description %></p>
+                    </div>
+
+                    <!-- Complaint Progress -->
+                    <div class="complaint-progress">
+                        <h3>Complaint Progress</h3>
+
+                        <%
+                            const stages = ['Pending', 'Assigned', 'In Progress', 'Resolved'];
+                            const currentStage = stages.indexOf(complaint.status);
+                        %>
+
+                        <div class="progress-tracker">
+
+                            <% stages.forEach((stage, index) => { %>
+
+                                <div class="progress-step <%= index <= currentStage ? 'completed' : '' %>">
+                                    <span><%= index <= currentStage ? '✓' : index + 1 %></span>
+                                    <p><%= stage %></p>
+                                </div>
+
+                            <% }); %>
+
+                        </div>
+                    </div>
+
+                    <% if (complaint.repairNotes) { %>
+
+                        <div class="repair-notes">
+                            <h3>Technician Repair Notes</h3>
+                            <p><%= complaint.repairNotes %></p>
+                        </div>
+
+                    <% } %>
+
+                </div>
+
+            <% }); %>
+
+        </div>
+
+    <% } %>
+
+</div>
+
+<%- include('../partials/footer') %>

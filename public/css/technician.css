@@ -1,0 +1,355 @@
+
+.technician-welcome {
+    padding: 28px;
+    margin-bottom: 25px;
+    background: linear-gradient(120deg, #047857, #059669);
+    color: white;
+    border-radius: 14px;
+}
+
+.technician-welcome h1 {
+    font-size: 28px;
+    margin-bottom: 7px;
+}
+
+.technician-welcome p {
+    color: #d1fae5;
+}
+
+.technician-complaints {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.technician-complaint-card {
+    padding: 23px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+}
+
+.technician-complaint-card h3 {
+    margin-bottom: 12px;
+    color: #0f172a;
+}
+
+.technician-complaint-card p {
+    margin: 7px 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.technician-complaint-card form {
+    margin-top: 18px;
+}
+
+.technician-complaint-card input,
+.technician-complaint-card select,
+.technician-complaint-card textarea {
+    width: 100%;
+    padding: 11px;
+    margin: 7px 0 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+}
+
+.technician-complaint-card textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+@media (max-width: 750px) {
+    .technician-complaints {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Technician Welcome Section */
+.technician-welcome {
+    padding: 35px;
+    margin-bottom: 35px;
+    background: linear-gradient(120deg, #0f766e, #0d9488);
+    color: white;
+    border-radius: 14px;
+}
+
+.technician-welcome h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.technician-welcome p {
+    color: #ccfbf1;
+    margin-top: 5px;
+}
+
+.technician-tag {
+    display: inline-block;
+    padding: 6px 12px;
+    margin-bottom: 12px;
+    background: rgba(255,255,255,.18);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Complaint List */
+.technician-complaint-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.technician-complaint-card {
+    padding: 26px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+    box-shadow: 0 4px 15px rgba(15,23,42,.04);
+}
+
+.technician-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.technician-card-header h2 {
+    color: #0f172a;
+    font-size: 21px;
+}
+
+.technician-card-label {
+    display: block;
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.technician-date {
+    margin-top: 6px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* Complaint Details */
+.technician-details-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 22px 0;
+}
+
+.technician-details-grid div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.technician-details-grid span {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.technician-details-grid strong {
+    color: #334155;
+    font-size: 14px;
+}
+
+/* Priority Colors */
+.priority-low {
+    color: #16a34a !important;
+}
+
+.priority-medium {
+    color: #ca8a04 !important;
+}
+
+.priority-high {
+    color: #ea580c !important;
+}
+
+.priority-urgent {
+    color: #dc2626 !important;
+}
+
+/* Problem Description */
+.technician-description {
+    padding: 18px;
+    background: #f8fafc;
+    border-radius: 9px;
+}
+
+.technician-description h3,
+.technician-action-box h3,
+.technician-repair-notes h3 {
+    color: #334155;
+    font-size: 15px;
+    margin-bottom: 9px;
+}
+
+.technician-description p,
+.technician-repair-notes p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Action Section */
+.technician-action-box {
+    margin-top: 20px;
+    padding: 22px;
+    background: #eff6ff;
+    border-radius: 9px;
+}
+
+.technician-action-box > p {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.technician-action-box button {
+    cursor: pointer;
+}
+
+/* Assigned Complaint */
+.assigned-box {
+    background: #f0fdfa;
+}
+
+.assigned-box h3 {
+    color: #0f766e;
+}
+
+.technician-update-form {
+    margin-top: 18px;
+}
+
+.technician-update-form .form-group {
+    margin-bottom: 18px;
+}
+
+.technician-update-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: #334155;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.technician-update-form select,
+.technician-update-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+    background: white;
+}
+
+.technician-update-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.technician-update-form select:focus,
+.technician-update-form textarea:focus {
+    outline: none;
+    border-color: #0d9488;
+    box-shadow: 0 0 0 3px rgba(13,148,136,.1);
+}
+
+/* Resolved Message */
+.resolved-message {
+    padding: 15px;
+    background: #dcfce7;
+    border-radius: 8px;
+    color: #166534;
+}
+
+.resolved-message p {
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+/* Repair Notes */
+.technician-repair-notes {
+    margin-top: 20px;
+    padding: 18px;
+    background: #ecfdf5;
+    border-left: 4px solid #16a34a;
+    border-radius: 8px;
+}
+
+/* Empty State */
+.technician-empty {
+    padding: 55px 20px;
+    text-align: center;
+    background: white;
+    border: 1px dashed #cbd5e1;
+    border-radius: 13px;
+}
+
+.technician-empty div {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.technician-empty h2 {
+    color: #0f172a;
+    margin-bottom: 7px;
+}
+
+.technician-empty p {
+    color: #64748b;
+}
+
+.technician-back-link {
+    margin-top: 30px;
+}
+
+.technician-back-link a {
+    color: #0d9488;
+    font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 800px) {
+    .technician-details-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .technician-welcome {
+        padding: 25px;
+    }
+
+    .technician-welcome h1 {
+        font-size: 25px;
+    }
+
+    .technician-complaint-card {
+        padding: 18px;
+    }
+
+    .technician-card-header {
+        flex-direction: column;
+    }
+
+    .technician-details-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

@@ -1,0 +1,267 @@
+
+<%- include('../partials/header') %>
+
+<div class="page-container">
+
+    <!-- Welcome Section -->
+    <section class="admin-welcome">
+        <span class="admin-tag">ADMINISTRATION PANEL</span>
+
+        <h1>PowerPulse Dashboard</h1>
+
+        <p>
+            Welcome, <strong><%= user.name %></strong>!
+            Here's your campus management overview.
+        </p>
+    </section>
+
+    <!-- User Statistics -->
+    <section class="admin-section">
+
+        <div class="page-heading">
+            <h2>User Statistics</h2>
+            <p>Overview of registered PowerPulse users.</p>
+        </div>
+
+        <div class="dashboard-grid">
+
+            <div class="dashboard-card admin-stat-card">
+                <div class="admin-stat-icon">👥</div>
+                <h3>Total Users</h3>
+                <h2><%= totalUsers %></h2>
+                <p>Registered accounts</p>
+            </div>
+
+            <div class="dashboard-card admin-stat-card">
+                <div class="admin-stat-icon">🎓</div>
+                <h3>Total Students</h3>
+                <h2><%= totalStudents %></h2>
+                <p>Student accounts</p>
+            </div>
+
+            <div class="dashboard-card admin-stat-card">
+                <div class="admin-stat-icon">🔧</div>
+                <h3>Total Technicians</h3>
+                <h2><%= totalTechnicians %></h2>
+                <p>Technical staff</p>
+            </div>
+
+            <div class="dashboard-card admin-stat-card">
+                <div class="admin-stat-icon">⚡</div>
+                <h3>Total Energy</h3>
+                <h2><%= totalEnergyConsumed.toLocaleString() %></h2>
+                <p>Units consumed (kWh)</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Complaint Statistics -->
+    <section class="admin-section">
+
+        <div class="page-heading">
+            <h2>Complaint Statistics</h2>
+            <p>Monitor electrical complaints across campus.</p>
+        </div>
+
+        <div class="dashboard-grid">
+
+            <div class="dashboard-card complaint-stat-card">
+                <h3>Total Complaints</h3>
+                <h2><%= totalComplaints %></h2>
+                <span>All reported issues</span>
+            </div>
+
+            <div class="dashboard-card complaint-stat-card pending-stat">
+                <h3>Pending</h3>
+                <h2><%= pendingComplaints %></h2>
+                <span>Awaiting assignment</span>
+            </div>
+
+            <div class="dashboard-card complaint-stat-card assigned-stat">
+                <h3>Assigned</h3>
+                <h2><%= assignedComplaints %></h2>
+                <span>Technician assigned</span>
+            </div>
+
+            <div class="dashboard-card complaint-stat-card progress-stat">
+                <h3>In Progress</h3>
+                <h2><%= inProgressComplaints %></h2>
+                <span>Currently being repaired</span>
+            </div>
+
+        </div>
+
+        <div class="dashboard-card resolved-summary">
+            <div>
+                <h3>Resolved Complaints</h3>
+                <p>Successfully completed electrical complaints.</p>
+            </div>
+
+            <h2><%= resolvedComplaints %></h2>
+        </div>
+
+        <div class="admin-dashboard-action">
+            <a href="/admin/complaints" class="btn">
+                View All Complaints →
+            </a>
+        </div>
+
+    </section>
+
+    <!-- Energy Analytics -->
+    <section class="admin-section">
+
+        <div class="page-heading">
+            <h2>Energy Analytics</h2>
+            <p>Analyze campus electricity consumption.</p>
+        </div>
+
+        <div class="energy-summary dashboard-energy-summary">
+
+            <div>
+                <h3>Total Energy Consumption</h3>
+                <p>Recorded electricity usage across buildings.</p>
+            </div>
+
+            <h1>
+                <%= totalEnergyConsumed.toLocaleString() %>
+                <span>kWh</span>
+            </h1>
+
+        </div>
+
+        <!-- Building Chart -->
+        <div class="admin-chart-section">
+
+            <div class="chart-heading">
+                <h3>Building-wise Energy Consumption</h3>
+                <p>Compare electricity usage between buildings.</p>
+            </div>
+
+            <div class="admin-dashboard-chart">
+                <canvas id="buildingChart"></canvas>
+            </div>
+
+        </div>
+
+        <!-- Monthly Chart -->
+        <div class="admin-chart-section">
+
+            <div class="chart-heading">
+                <h3>Monthly Energy Consumption</h3>
+                <p>Observe energy consumption trends over time.</p>
+            </div>
+
+            <div class="admin-dashboard-chart">
+                <canvas id="monthlyChart"></canvas>
+            </div>
+
+        </div>
+
+        <div class="admin-dashboard-action">
+            <a href="/admin/energy-readings" class="btn">
+                Manage Energy Readings →
+            </a>
+        </div>
+
+    </section>
+
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // Receive data from Express
+    const buildingEnergy = <%- JSON.stringify(buildingEnergy).replace(/</g, '\\u003c') %>;
+
+    const monthlyEnergy = <%- JSON.stringify(monthlyEnergy).replace(/</g, '\\u003c') %>;
+
+    // Building-wise energy chart
+    new Chart(document.getElementById('buildingChart'), {
+
+        type: 'bar',
+
+        data: {
+            labels: buildingEnergy.map(item => item._id),
+
+            datasets: [{
+                label: 'Energy Consumption (kWh)',
+                data: buildingEnergy.map(item => item.totalUnits),
+                backgroundColor: '#6366f1',
+                borderRadius: 7,
+                maxBarThickness: 60
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    position: 'top'
+                }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Energy (kWh)'
+                    }
+                }
+            }
+        }
+
+    });
+
+
+    // Monthly energy consumption chart
+    new Chart(document.getElementById('monthlyChart'), {
+
+        type: 'line',
+
+        data: {
+            labels: monthlyEnergy.map(item => item._id),
+
+            datasets: [{
+                label: 'Monthly Energy Consumption (kWh)',
+                data: monthlyEnergy.map(item => item.totalUnits),
+                borderColor: '#2563eb',
+                backgroundColor: 'rgba(37, 99, 235, 0.12)',
+                tension: 0.3,
+                fill: true,
+                pointRadius: 5
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    position: 'top'
+                }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Energy (kWh)'
+                    }
+                }
+            }
+        }
+
+    });
+
+</script>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,191 @@
+
+<%- include('../partials/header') %>
+
+<div class="page-container">
+
+    <!-- Welcome Section -->
+    <section class="technician-welcome">
+        <span class="technician-tag">TECHNICIAN PANEL</span>
+        <h1>Technician Dashboard</h1>
+        <p>Welcome, <strong><%= user.name %></strong>!</p>
+        <p>Manage electrical complaints and keep your campus running smoothly.</p>
+    </section>
+
+    <!-- Page Heading -->
+    <div class="page-heading">
+        <h1>Available Complaints</h1>
+        <p>Review complaints, accept repair tasks and update their progress.</p>
+    </div>
+
+    <% if (complaints.length === 0) { %>
+
+        <div class="technician-empty">
+            <div>🛠️</div>
+            <h2>No Complaints Available</h2>
+            <p>There are no complaints to display right now.</p>
+        </div>
+
+    <% } else { %>
+
+        <div class="technician-complaint-list">
+
+            <% complaints.forEach(complaint => { %>
+
+                <div class="technician-complaint-card">
+
+                    <!-- Complaint Header -->
+                    <div class="technician-card-header">
+                        <div>
+                            <span class="technician-card-label">ELECTRICAL COMPLAINT</span>
+                            <h2><%= complaint.title %></h2>
+                            <p class="technician-date">
+                                Reported on: <%= complaint.createdAt.toLocaleDateString() %>
+                            </p>
+                        </div>
+
+                        <span class="status status-<%= complaint.status === 'In Progress' ? 'progress' : complaint.status.toLowerCase() %>">
+                            <%= complaint.status %>
+                        </span>
+                    </div>
+
+                    <!-- Complaint Details -->
+                    <div class="technician-details-grid">
+
+                        <div>
+                            <span>Category</span>
+                            <strong><%= complaint.category %></strong>
+                        </div>
+
+                        <div>
+                            <span>Building</span>
+                            <strong><%= complaint.building %></strong>
+                        </div>
+
+                        <div>
+                            <span>Room</span>
+                            <strong><%= complaint.room %></strong>
+                        </div>
+
+                        <div>
+                            <span>Priority</span>
+                            <strong class="priority-<%= complaint.priority.toLowerCase() %>">
+                                <%= complaint.priority %>
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    <!-- Description -->
+                    <div class="technician-description">
+                        <h3>Problem Description</h3>
+                        <p><%= complaint.description %></p>
+                    </div>
+
+                    <!-- Accept Complaint -->
+                    <% if (complaint.status === 'Pending') { %>
+
+                        <div class="technician-action-box">
+                            <h3>New Complaint</h3>
+                            <p>This complaint is waiting for a technician.</p>
+
+                            <form
+                                action="/technician/accept-complaint/<%= complaint._id %>"
+                                method="POST"
+                            >
+                                <button type="submit" class="btn btn-success">
+                                    Accept Complaint
+                                </button>
+                            </form>
+                        </div>
+
+                    <% } else if (
+                        complaint.assignedTo?.toString() === user.id.toString()
+                    ) { %>
+
+                        <div class="technician-action-box assigned-box">
+
+                            <h3>✓ Complaint Assigned to You</h3>
+
+                            <% if (
+                                complaint.status === 'Assigned' ||
+                                complaint.status === 'In Progress'
+                            ) { %>
+
+                                <form
+                                    action="/technician/update-complaint/<%= complaint._id %>"
+                                    method="POST"
+                                    class="technician-update-form"
+                                >
+
+                                    <div class="form-group">
+                                        <label>Update Status</label>
+
+                                        <select name="status" required>
+
+                                            <% if (complaint.status === 'Assigned') { %>
+                                                <option value="In Progress">
+                                                    In Progress
+                                                </option>
+                                            <% } else if (complaint.status === 'In Progress') { %>
+                                                <option value="Resolved">
+                                                    Resolved
+                                                </option>
+                                            <% } %>
+
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Repair Notes</label>
+
+                                        <textarea
+                                            name="repairNotes"
+                                            placeholder="Describe the repair work..."
+                                            required
+                                        ></textarea>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary">
+                                        Update Complaint
+                                    </button>
+
+                                </form>
+
+                            <% } else if (complaint.status === 'Resolved') { %>
+
+                                <div class="resolved-message">
+                                    <strong>✓ Complaint Successfully Resolved!</strong>
+                                    <p>This repair task has been completed.</p>
+                                </div>
+
+                            <% } %>
+
+                        </div>
+
+                    <% } %>
+
+                    <!-- Repair Notes -->
+                    <% if (complaint.repairNotes) { %>
+
+                        <div class="technician-repair-notes">
+                            <h3>Repair Notes</h3>
+                            <p><%= complaint.repairNotes %></p>
+                        </div>
+
+                    <% } %>
+
+                </div>
+
+            <% }); %>
+
+        </div>
+
+    <% } %>
+
+    <div class="technician-back-link">
+        <a href="/profile">View Your Profile →</a>
+    </div>
+
+</div>
+
+<%- include('../partials/footer') %>

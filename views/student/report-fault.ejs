@@ -1,0 +1,103 @@
+
+<%- include('../partials/header') %>
+
+<div class="page-container">
+
+    <div class="student-welcome">
+        <span class="welcome-tag">STUDENT PORTAL</span>
+        <h1>Report an Electrical Fault</h1>
+        <p>Tell us about the electrical issue so our technician can resolve it.</p>
+    </div>
+
+    <div class="page-heading">
+        <h1>Complaint Details</h1>
+        <p>Please provide accurate information about the problem.</p>
+    </div>
+
+    <div class="form-container student-form">
+
+        <form action="/student/report-fault" method="POST">
+
+            <div class="form-group">
+                <label>Complaint Title</label>
+                <input
+                    type="text"
+                    name="title"
+                    placeholder="Example: Ceiling fan not working"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <select name="category" required>
+                    <option value="">Select Category</option>
+                    <option value="Fan">Fan</option>
+                    <option value="Light">Light</option>
+                    <option value="Switch">Switch</option>
+                    <option value="Socket">Socket</option>
+                    <option value="Wiring">Wiring</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label>Building / Hostel</label>
+                    <input
+                        type="text"
+                        name="building"
+                        placeholder="Example: Hostel A"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Room Number</label>
+                    <input
+                        type="text"
+                        name="room"
+                        placeholder="Example: 204"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label>Priority</label>
+                <select name="priority" required>
+                    <option value="Low">Low</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="High">High</option>
+                    <option value="Urgent">Urgent</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Problem Description</label>
+                <textarea
+                    name="description"
+                    placeholder="Explain the electrical problem in detail..."
+                    required
+                ></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn">
+                    Submit Complaint →
+                </button>
+
+                <a href="/student/dashboard" class="cancel-link">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<%- include('../partials/footer') %>

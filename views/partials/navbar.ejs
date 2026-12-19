@@ -1,0 +1,41 @@
+
+<nav class="navbar">
+    <a href="/" class="logo">
+       <span class="logo-icon">⚡</span> PowerPulse
+    </a>
+    <div class="nav-links">
+
+        <% if (!currentUser) { %>
+
+            <a href="/">Home</a>
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+
+        <% } else if (currentUser.role === 'student') { %>
+
+            <a href="/student/dashboard">Dashboard</a>
+            <a href="/student/report-fault">Report Fault</a>
+            <a href="/student/my-complaints">My Complaints</a>
+
+        <% } else if (currentUser.role === 'technician') { %>
+
+            <a href="/technician/dashboard">Dashboard</a>
+
+        <% } else if (currentUser.role === 'admin') { %>
+
+            <a href="/admin/dashboard">Dashboard</a>
+            <a href="/admin/complaints">Complaints</a>
+            <a href="/admin/energy-readings">Energy Monitoring</a>
+
+        <% } %>
+
+        <% if (currentUser) { %>
+            <a href="/profile">My Profile</a>
+            <a href="/change-password">Change Password</a>
+           <form action="/logout" method="POST" class="logout-form">
+              <button type="submit" class="logout-btn">Logout</button>
+            </form>
+        <% } %>
+
+    </div>
+</nav>
